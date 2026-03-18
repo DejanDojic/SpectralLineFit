@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Build folders
+build/
+dist/
+
+# PyInstaller
+*.spec
+
+# Executables
+*.exe
+
+# Archives
+*.zip
+*.rar
+
+# OS
+.DS_Store
+Thumbs.db

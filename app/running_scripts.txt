@@ -1,0 +1,11 @@
+python -m app.models.Gaussian_Fit
+python -m app.models.Lorentz_Fit
+python -m app.models.K_profile_fit_advanced
+python -m app.models.j_profile_fit_advanced
+python -m app.models.Voigt_Fit
+python -m app.main
+
+
+pyinstaller --onefile --windowed app.main.py ^
+ --add-data "app\models\H_beta_Hooper_neutral.txt;app\models" ^
+ --add-data "app\models\interpolating_parameters.txt;app\models"

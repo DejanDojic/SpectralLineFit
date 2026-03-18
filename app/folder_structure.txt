@@ -1,0 +1,47 @@
+SpectralLineFit/
+│
+├── app/
+│   │
+│   ├── __init__.py
+│   ├── main.py
+│   │
+│   ├── spectral_line_fitting_app_gui.py
+│   ├── spectral_line_fitting_app_import_files_and_tools.py
+│   ├── spectral_line_fitting_app_initialize_parameters.py
+│   │
+│   ├── fit_models.py
+│   │
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── Gaussian_Fit.py
+│   │
+│   ├── vendor/
+│   │   ├── __init__.py
+│   │   │
+│   │   └── Routine/
+│   │       ├── __init__.py
+│   │       │
+│   │       ├── Chi_Square_Error_Routine.py
+│   │       ├── Gauss_elimination_Pivoting.py
+│   │       ├── Romberg_Integration_Routine.py
+│   │       ├── Ridder_Differentiation_Routine.py
+│   │       │
+│   │       └── Fit_Routine/
+│   │           ├── __init__.py
+│   │           ├── Marquardt_Levenberg_Routine.py
+│   │           └── DLS_Fit_Routine.py
+│   │
+│   ├── resources/
+│   │   ├── icons/
+│   │   ├── ui/
+│   │   └── qrc/
+│   │
+│   └── utils/
+│       ├── __init__.py
+│       └── (opciono helper fajlovi)
+│
+├── dist/          (PyInstaller output – automatski)
+├── build/         (PyInstaller temp – automatski)
+│
+├── requirements.txt
+└── README.md

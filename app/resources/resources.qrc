@@ -1,0 +1,17 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file>icons/icons8-back-48.png</file>
+        <file>icons/icons8-forward-button-48.png</file>
+        <file>icons/icons8-home-48 (1).png</file>
+        <file>icons/icons8-move-48.png</file>
+        <file>icons/icons8-save-48.png</file>
+		<file>icons/SelectBaseActive.bmp</file>
+		<file>icons/SelectBaseDole.bmp</file>
+		<file>icons/SelectCentarActive.bmp</file>
+		<file>icons/SelectCentarDole.bmp</file>
+		<file>icons/SelectHeightActive.bmp</file>
+		<file>icons/SelectHeightDole.bmp</file>
+		<file>icons/SelectLineActive.bmp</file>
+		<file>icons/SelectLineDole.bmp</file>
+    </qresource>
+</RCC>
