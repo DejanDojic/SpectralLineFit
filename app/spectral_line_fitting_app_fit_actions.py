@@ -962,7 +962,7 @@ def show_fit_report(self):
     weighting = res.get("weighting", 0)
     npts = getattr(self, "last_fit_npoints", "")
 
-    def smart_format(x, threshold_l=1e-3, threshold_r=1e4, sig=5):
+    def smart_format(x, threshold_l=1e-3, threshold_r=1e4, sig=3):
         # if abs(x) < threshold_l:
         return format(x, f".{sig}e")
         # elif abs(x) > threshold_r:
@@ -982,10 +982,18 @@ def show_fit_report(self):
 
     # param lines
     if params is None:
-        param_lines = [f"  a[{i}]: {smart_format(a[i])} ± {smart_format_errors(da[i])}" for i in range(len(a))]
+        # param_lines = [f"  a[{i}]: {smart_format(a[i])} ± {smart_format_errors(da[i])}" for i in range(len(a))]
+        param_lines = [f"a[{i}]: {a[i]:.5e} ± {da[i]:.1e}" if i == 2 
+                       else f"a[{i}]: {smart_format(a[i])} ± {smart_format_errors(da[i])}" 
+                       for i in range(len(a))]
     else:
-        param_lines = [f"  {p.name}: {smart_format(a[i])} ± {smart_format_errors(da[i])}"
+        # param_lines = [f"  {p.name}: {smart_format(a[i])} ± {smart_format_errors(da[i])}"
+        #                for i, p in enumerate(params)]
+        
+        param_lines = [f"  {p.name}: {a[i]:.5e} ± {da[i]:.1e}" if i == 2 
+                       else f"  {p.name}: {smart_format(a[i])} ± {smart_format_errors(da[i])}" 
                        for i, p in enumerate(params)]
+
 
     # ---- K profile extras: show R instead of u, plus sign and area
     if model == "K profile" and len(a) >= 7:
@@ -1084,7 +1092,7 @@ def show_fit_report(self):
         xp = res.get("x_peak", None)
 
         if xp is not None and np.isfinite(xp):
-            param_lines.append(f"  x_max: {smart_format(xp)}")
+            param_lines.append(f"  x_max: {xp:.5e}")
 
         if yp is not None and np.isfinite(yp):
             param_lines.append(f"  y_max: {smart_format(yp)}")
